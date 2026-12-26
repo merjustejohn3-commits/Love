@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yon istwa pou ou</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f9e4e8;--card:#fffafa;--ink:#4a1220;--wine:#8c1c35;--gold:#b18a3d;--soft:#f6dce2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 0,#fff 0,var(--bg) 65%);color:var(--ink);font:300 17px/1.6 Jost,sans-serif;display:flex;justify-content:center;align-items:center;padding:16px}
+main{width:100%;max-width:580px;background:var(--card);border:1px solid var(--gold);border-radius:220px 220px 18px 18px;padding:64px 28px 28px;text-align:center;box-shadow:0 30px 70px #8c1c3522}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;color:var(--wine);line-height:1.15;margin:0 0 18px;font-weight:600}
+h1{font-size:clamp(2rem,7vw,2.8rem)}
+h2{font-size:1.5rem;font-style:italic;margin-top:28px}
+p{margin:0 auto;max-width:42ch;white-space:pre-line}
+.in{animation:in .8s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+button,.btn{font:400 1rem Jost,sans-serif;cursor:pointer;border-radius:99px;border:1px solid var(--gold);background:transparent;color:var(--wine);padding:12px 24px;transition:.3s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 18px #8c1c3530}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.opt{display:block;width:100%;margin:10px 0}
+.opt[aria-pressed=true],.main{background:var(--wine);color:#fff;border-color:var(--wine)}
+nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.bar{height:2px;background:var(--soft);margin-top:24px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .6s}
+small{display:block;margin-top:8px;color:var(--gold);font-size:.85rem}
+.photo{width:210px;height:250px;margin:0 auto 22px;border:1px solid var(--gold);padding:8px;border-radius:120px 120px 12px 12px;box-shadow:0 0 50px #e8a0b077}
+.photo>*{width:100%;height:100%;border-radius:112px 112px 8px 8px;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--soft)}
+.flowers{font-size:1.6rem;letter-spacing:8px}
+.petal{position:fixed;top:-20px;width:13px;height:17px;background:#e8a0b0;border-radius:80% 0 80% 0;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(500deg)}}
+#edit{position:fixed;inset:0;background:var(--card);overflow:auto;padding:20px;z-index:5}
+#edit>div{max-width:620px;margin:auto}
+label{display:block;margin:10px 0 3px;font-size:.9rem}
+input,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--gold);border-radius:8px;background:#fff;color:var(--ink)}
+details{border-bottom:1px solid var(--soft);padding:10px 0}
+#gear{position:fixed;left:50%;top:10px;transform:translateX(-50%)!important;white-space:nowrap;z-index:2}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#24090f;--card:#32101a;--ink:#fbe9ec;--wine:#f2a7b8;--soft:#4a1b28}body{background:var(--bg)}.opt[aria-pressed=true],.main{background:#8c1c35;color:#fff}input,textarea{background:#24090f}}
+</style>
+</head>
+<body>
+<main>
+<div id="page" aria-live="polite"></div>
+<nav><button id="prev">Précédent</button><button id="next" class="main">Suivant</button></nav>
+<div class="bar"><i id="fill"></i></div><small id="count"></small>
+</main>
+<button id="gear" hidden class="main">✎ Ekri mesaj mwen yo</button>
+<div id="edit" hidden><div></div></div>
+
+<script id="data" type="application/json">
+{"final":false,"name":"Cheri m","from":"Moun ki renmen w la","photo":"",
+"pages":[
+{"t":"{non}, sa a se pou ou","x":"Mwen te ka voye yon senp mesaj ba ou. Men sa m santi pou ou a pa t ap antre ladan l.\n\nKidonk pran yon ti souf, mete w alèz, epi mache avè m yon paj alafwa."},
+{"t":"Anvan te gen « nou »","x":"Te gen de moun, chak ak wout pa yo, jwa yo ak blesi yo. Apre sa ou rive. San fè bri, yon bagay vin chanje: jounen òdinè yo kòmanse gen koulè.","q":"Ki sa ki rete pi fò nan kè w lè w sonje kòmansman nou?","o":["Premye fwa nou te pale anpil","Jan nou te ri ansanm","Santiman ke yon bagay espesyal t ap fèt"]},
+{"t":"Sa m wè lè m gade w","x":"Ou bèl, wi. Men se pa sa sèlman. Mwen wè jan ou goumen pou sa ou vle, jan ou pran swen moun, jan souri w ka kalme yon move jounen.\n\nOu pa bezwen pafè pou w mèveye.","q":"Ki lè ou santi w pi renmen?","o":["Lè yo koute m vrèman","Lè yo fè ti jès san m pa mande","Lè yo pase tan avè m"]},
+{"t":"Ti bagay yo","x":"Lanmou pa toujou gwo sipriz. Souvan se yon « ou manje? », yon mesaj lè w rive lakay ou, yon silans ki pa jennen pèsonn.\n\nSe ak ti moso sa yo yon gwo bagay bati."},
+{"t":"Konfyans","x":"Konfyans se lè w ka montre kote w frajil san w pa pè. Li pa fèt nan yon jou. Li fèt chak fwa yon moun kenbe pawòl li.\n\nMwen vle se avè m ou santi w an sekirite.","q":"Pou konfyans nou grandi, ki sa ki pi enpòtan pou ou?","o":["Di verite a, menm lè li difisil","Kenbe pwomès nou","Koute san jije"]},
+{"t":"Jou ki pa fasil yo","x":"Nou p ap toujou dakò. Ap gen fatig, fyète, malantandi. Men mwen pa vle genyen kont ou. Mwen vle nou genyen ansanm kont pwoblèm nan.","q":"Lè gen yon pwoblèm ant nou, ki sa ou bezwen dabò?","o":["Yon ti tan pou m kalme","Nou pale touswit","Yon akolad anvan nenpòt mo"]},
+{"t":"Yon ti panse","x":"Gen plizyè milya moun sou tè a, ak yon kantite chemen nou te ka pran. Poutan, nou kwaze.\n\nRankontre yon moun ka se chans. Kontinye chwazi l, se sa ki lanmou."},
+{"t":"Demen","x":"Lè m ap reve, mwen pa wè sèlman kote m vle rive. Mwen wè kiyès ki bò kote m: yon kay ki gen lapè, pwojè nou reyalize, ak ri ki pa janm fini.","q":"Ki rèv ou ta renmen nou bati anvan?","o":["Yon fwaye ki gen lapè","Vwayaje epi dekouvri lemonn","Reyisi nan pwojè nou, youn ap soutni lòt"]},
+{"t":"Anvan dènye paj la","x":"Ou fin wè kòmansman nou, sa m admire nan ou, konfyans, jou difisil yo ak demen.\n\nRete yon sèl bagay mwen vle di w. Louvri l dousman."},
+{"t":"{non}, mwen chwazi w","x":"Se pa paske tout bagay ap toujou fasil. Se paske avè w, mwen vle aprann, grandi, mande padon, selebre, epi rekòmanse.\n\nBag sa a se yon senbòl: sensèman, mwen vle avni m gen plas pou ou.","q":"Èske ou ta renmen kontinye ekri bèl istwa sa a avè m?","o":["Wi, ak tout kè m","Wi, ann ale dousman, youn paj alafwa","Mwen ta renmen nou pale sou sa anvan"],"r":["Ou fèk fè kè m plen. Vin jwenn mwen, mwen vle tande l nan vwa w.","Dousman bon nèt. Mwen pa prese, depi se avè w.","Mèsi paske w onèt. Santiman w konte. Nou va pale lè w pare, san presyon."]}
+]}
+</script>
+<script>
+const SRC=document.documentElement.cloneNode(true),
+$=s=>document.querySelector(s),
+D=JSON.parse($('#data').textContent),
+P=D.pages,O=JSON.parse($('#data').textContent),KEY='istwa-v1';
+let n=0,A={};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){n=Math.min(s.n,P.length-1);A=s.A}}catch(e){}
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),
+tx=s=>esc(s).replaceAll('{non}',esc(D.name));
+function save(){try{localStorage.setItem(KEY,JSON.stringify({n,A}))}catch(e){}}
+function show(anim=true){
+ const p=P[n],last=n==P.length-1,a=A[n];
+ let h='';
+ if(last)h+=`<div class="photo">${D.photo?`<img src="${esc(D.photo)}" alt="Foto nou">`:'<span>Foto nou</span>'}</div><div class="flowers">🌹🌸🌷</div>
+ <svg width="90" height="90" viewBox="0 0 90 90" role="img" aria-label="Bag"><circle cx="45" cy="56" r="27" fill="none" stroke="#b18a3d" stroke-width="6"/><path d="M33 18l6-9h12l6 9-12 14z" fill="#fff" stroke="#b18a3d" stroke-width="2"/></svg>`;
+ h+=`<h1>${tx(p.t)}</h1><p>${tx(p.x)}</p>`;
+ if(p.q)h+=`<h2>${tx(p.q)}</h2>`+p.o.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="${a===i}">${tx(o)}</button>`).join('');
+ if(last&&a!=null)h+=`<p class="in" style="margin-top:20px">${tx(p.r[a])}\n\n${tx(D.from)}</p><button id="copy" style="margin-top:16px">Kopye repons mwen yo</button>`;
+ const el=$('#page');el.innerHTML=h;
+ if(anim){el.className='';void el.offsetWidth;el.className='in';scrollTo(0,0)}
+ $('#prev').style.visibility=n?'visible':'hidden';
+ $('#next').hidden=last;
+ $('#next').disabled=!!p.q&&a==null;
+ $('#fill').style.width=(n+1)/P.length*100+'%';
+ $('#count').textContent=`Paj ${n+1} sou ${P.length}`;
+ $('#gear').hidden=D.final||n>0;
+ document.querySelectorAll('.petal').forEach(e=>e.remove());
+ if(last)for(let i=0;i<18;i++){const f=document.createElement('i');f.className='petal';f.style.cssText=`left:${Math.random()*100}%;animation-duration:${6+Math.random()*7}s;animation-delay:${-Math.random()*9}s`;document.body.append(f)}
+ save();
+}
+$('#page').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id=='copy'){
+  const t=P.map((p,i)=>p.q&&A[i]!=null?p.q+'\n→ '+p.o[A[i]]:'').filter(Boolean).join('\n\n');
+  const manual=()=>{const x=document.createElement('textarea');x.value=t;x.rows=10;b.after(x);x.select();if(document.execCommand('copy'))b.textContent='Kopye ✓'};
+  navigator.clipboard?navigator.clipboard.writeText(t).then(()=>b.textContent='Kopye ✓',manual):manual();
+  return;
+ }
+ A[n]=+b.dataset.i;show(false);
+};
+$('#next').onclick=()=>{n++;show()};
+$('#prev').onclick=()=>{n--;show()};
+
+const box=$('#edit>div');
+function field(label,obj,k,long,def){
+ const l=document.createElement('label'),i=document.createElement(long?'textarea':'input');
+ l.textContent=label;i.value=def!==undefined&&obj[k]!==def?obj[k]:'';i.placeholder=def||'';if(long)i.rows=4;
+ i.oninput=()=>{obj[k]=i.value||def||'';keep()};l.append(i);return l;
+}
+function keep(){try{localStorage.setItem(KEY+'-draft',JSON.stringify(D))}catch(e){}}
+if(!D.final)try{const d=JSON.parse(localStorage.getItem(KEY+'-draft'));if(d)Object.assign(D,d,{pages:P.map((p,i)=>Object.assign(p,d.pages[i]))})}catch(e){}
+function button(t,fn){const b=document.createElement('button');b.textContent=t;b.style.margin='14px 8px 0 0';b.onclick=fn;box.append(b)}
+$('#gear').onclick=()=>{
+ box.innerHTML='<h1>Pèsonalize istwa a</h1><p>Ekri mesaj ou nan bwat yo. Tèks gri a se sa ki la kounye a: si ou kite bwat la vid, l ap rete. Ekri {non} kote ou vle non li parèt.</p>';
+ box.append(field('Non mennaj ou',D,'name',0,O.name),field('Siyati ou',D,'from',0,O.from));
+ const f=field('Foto',{v:''},'v'),i=f.querySelector('input');
+ i.type='file';i.accept='image/*';
+ i.oninput=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,900/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);D.photo=c.toDataURL('image/jpeg',.85);keep()};img.src=URL.createObjectURL(i.files[0])};
+ box.append(f);
+ P.forEach((p,k)=>{
+  const d=document.createElement('details');d.open=true;
+  d.innerHTML=`<summary>Paj ${k+1}: ${esc(p.t)}</summary>`;
+  d.append(field('Tit',p,'t',0,O.pages[k].t),field('Mesaj ou',p,'x',1,O.pages[k].x));
+  if(p.q){d.append(field('Kesyon',p,'q',0,O.pages[k].q));p.o.forEach((_,j)=>d.append(field('Opsyon '+(j+1),p.o,j,0,O.pages[k].o[j])));if(p.r)p.r.forEach((_,j)=>d.append(field('Mesaj apre opsyon '+(j+1),p.r,j,1,O.pages[k].r[j])))}
+  box.append(d);
+ });
+ button('Wè rezilta a',()=>{$('#edit').hidden=true;show()});
+ button('Telechaje vèsyon pou li a',()=>{
+  const c=SRC.cloneNode(true);
+  c.querySelector('#data').textContent=JSON.stringify({...D,final:true}).replace(/</g,'\\u003c');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+c.outerHTML],{type:'text/html'}));
+  a.download='index.html';a.click();
+ });
+ $('#edit').hidden=false;
+};
+show();
+</script>
+</body>
+</html>
